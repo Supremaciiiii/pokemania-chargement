@@ -10,10 +10,11 @@
 // RÉGLAGES (la seule partie à modifier)
 // ============================================
 var REGLAGES = {
-    // Mêmes valeurs que data/sfc/config/cfg_general.json (community_name,
-    // server_name) : l'écran en jeu, affiché juste après, les reprend.
-    nom: "GMC",
-    sousTitre: "GMC Pokémon RP",
+    // « SFC » à la demande de Mael (2026-12-27). ⚠️ L'écran en jeu, affiché juste
+    // après, lit data/sfc/config/cfg_general.json (community_name, server_name),
+    // qui dit encore « GMC » : à harmoniser.
+    nom: "SFC",
+    sousTitre: "SFC Pokémon RP",
 
     dureeAstuce: 6, // secondes
 
@@ -580,7 +581,7 @@ body {
         var t = 1500;
         var puis = function (delai, f) { t += delai; setTimeout(f, t); };
         puis(0, function () { SetStatusChanged("Récupération des infos serveur..."); });
-        puis(1200, function () { GameDetails("[FR] GMC Pokémon RP", "", "rp_demo", 128, "", "mangarp", 1, "fr", "DarkRP"); });
+        puis(1200, function () { GameDetails("[FR] SFC Pokémon RP", "", "rp_demo", 128, "", "mangarp", 1, "fr", "DarkRP"); });
         ["Contenu Pokémon : modèles", "Contenu Pokémon : carte"].forEach(function (a) {
             puis(1600, function () { DownloadingFile(a); });
         });
