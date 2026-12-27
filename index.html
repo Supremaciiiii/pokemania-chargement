@@ -224,10 +224,19 @@ body {
 @keyframes ecouler { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 /* ============================================
-   COINS (accrochés aux bords de l'écran, pas au contenu)
-   ============================================ */
+   PIED : CONNEXION ET SERVEUR (accroché au bord de l'écran, pas au contenu)
+   ============================================
+   ⚠️ Tout à GAUCHE, contrairement à la maquette : le coin bas droit est couvert
+   par la fenêtre native de GMod (« Récupération des infos serveur… », Annuler),
+   dessinée par-dessus la page et impossible à retirer depuis un serveur. Taille
+   fixe en pixels, quelle que soit la résolution : 400×75 à 10 px des bords
+   (garrysmod/resource/LoadingDialogGMod.res), d'où le « 430px ». */
+.pied {
+    position: absolute; left: 4rem; bottom: 4rem; max-width: calc(100% - 4rem - 430px);
+    display: flex; align-items: center;
+}
 .statut {
-    position: absolute; left: 4rem; bottom: 4rem; height: 3.8rem; padding: 0 1.7rem 0 1.5rem;
+    flex: none; height: 3.8rem; padding: 0 1.7rem 0 1.5rem;
     display: flex; align-items: center;
     border-radius: 1.9rem; border: 1px solid rgba(255,201,60,.3); background: rgba(0,0,0,.35);
     font-weight: 600; font-size: 1.2rem; letter-spacing: .15rem; color: #ffc93c;
@@ -240,10 +249,16 @@ body {
 .connecte .statut { color: #4ade80; border-color: rgba(74,222,128,.3); }
 .connecte .statut i { animation: none; }
 
-.serveur { position: absolute; right: 4rem; bottom: 3.8rem; max-width: 60rem; text-align: right; }
+.serveur { min-width: 0; margin-left: 1.8rem; }
 .serveur div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #hote  { font-weight: 600; font-size: 1.2rem; line-height: 2rem; letter-spacing: .15rem; color: #c3c3c6; text-transform: uppercase; }
-#infos { font-size: 1.1rem; line-height: 1.9rem; min-height: 1.9rem; color: #8c93a8; }
+#infos { font-size: 1.1rem; line-height: 1.9rem; color: #8c93a8; }
+
+/* Emplacement de la fenêtre native, montré en démonstration seulement. */
+.fenetre-gmod {
+    position: absolute; right: 10px; bottom: 10px; width: 400px; height: 75px;
+    background: rgba(112,115,118,.95); font: 13px Tahoma, sans-serif; line-height: 75px; text-align: center;
+}
 </style>
 </head>
 <body>
@@ -349,8 +364,10 @@ body {
     </div>
 </div>
 
-<div class="statut"><i></i><span id="statut">CONNEXION…</span></div>
-<div class="serveur"><div id="hote"></div><div id="infos"></div></div>
+<div class="pied">
+    <div class="statut"><i></i><span id="statut">CONNEXION…</span></div>
+    <div class="serveur"><div id="hote"></div><div id="infos"></div></div>
+</div>
 
 <script>
 (function () {
@@ -555,6 +572,11 @@ body {
     // DÉMONSTRATION : ouvrir index.html#demo dans un navigateur
     // ============================================
     if (/[?&#]demo\b/.test(location.href)) {
+        var fenetre = document.createElement("div");
+        fenetre.className = "fenetre-gmod";
+        fenetre.textContent = "Fenêtre de Garry's Mod";
+        document.body.appendChild(fenetre);
+
         var t = 1500;
         var puis = function (delai, f) { t += delai; setTimeout(f, t); };
         puis(0, function () { SetStatusChanged("Récupération des infos serveur..."); });
